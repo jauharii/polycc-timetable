@@ -36,7 +36,7 @@ function TimetableContent({ initialData, agencyid, sessioncode }: TimetableViewe
   const filteredEntries = useMemo(() => {
     if (!query) return []; // Blank until selection made
     let entries = data.timetables;
-    const q = query.toLowerCase();
+    const q = query.trim().toLowerCase(); // trim whitespace
     if (filterType === 'class') {
       entries = entries.filter(e => e.classcode.toLowerCase() === q);
     } else if (filterType === 'lab') {

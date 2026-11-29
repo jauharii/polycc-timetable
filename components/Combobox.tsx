@@ -35,7 +35,7 @@ export default function Combobox({ options, value, onChange, placeholder, ariaLa
 
   const filtered = useMemo(() => {
     if (!query) return options;
-    const q = query.toLowerCase();
+    const q = query.trim().toLowerCase(); // trim whitespace
     return options.filter((o) => o.toLowerCase().includes(q));
   }, [options, query]);
 
