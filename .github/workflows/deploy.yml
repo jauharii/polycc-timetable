@@ -81,7 +81,7 @@ jobs:
   # Job 3: Merge caches, export JSON, build, deploy
   merge-and-deploy:
     needs: [split-agencies, scrape]
-    if: ${{ always() && needs.split-agencies.result == 'success' }}
+    if: ${{ always() && needs.split-agencies.result == 'success' && needs.split-agencies.outputs.has-chunks == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

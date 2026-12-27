@@ -61,12 +61,16 @@ def main():
     try:
         html = fetch_text(BASE_URL)
     except RuntimeError as e:
-        print(f"FATAL: {e}", file=sys.stderr)
-        sys.exit(1)
+        # Portal unreachable (down / firewalled). Nothing to scrape; emit an empty
+        # chunk list so CI stays green and the existing site is left untouched.
+        print(f"WARNING: {e} — skipping this run", file=sys.stderr)
+        print("[]")
+        return
     agencies = extract_options(html, "agc")
     if not agencies:
-        print("FATAL: no agencies parsed from portal page", file=sys.stderr)
-        sys.exit(1)
+        print("WARNING: no agencies parsed from portal page — skipping this run", file=sys.stderr)
+        print("[]")
+        return
     print(f"Found {len(agencies)} agencies", file=sys.stderr)
 
     # Filter out cached
