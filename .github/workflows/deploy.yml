@@ -119,8 +119,8 @@ jobs:
         run: npm ci
 
       - name: Build Next.js
-        env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+        # Served at the root of the custom domain (poli.jauharii.my), so no
+        # basePath. github.io/polycc-timetable/ 301s here anyway.
         run: npm run build
 
       - name: Deploy to GitHub Pages
@@ -128,4 +128,5 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./out
+          cname: poli.jauharii.my
           force_orphan: true
